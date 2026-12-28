@@ -1,0 +1,60 @@
+
+{% extends 'main.html' %}
+{% load static %}
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}?v=5">
+<div class="profile-page">
+
+    {% if messages %}
+        {% for i in messages %}
+            <div class="profile-message">
+                {{ i }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="profile-card">
+
+        <div class="profile-icon">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <h1>{{ request.user }}</h1>
+
+        <div class="profile-details">
+
+            <div class="profile-item">
+                <span>👤</span>
+                <div>
+                    <small>First Name</small>
+                    <p>{{ request.user.first_name }}</p>
+                </div>
+            </div>
+
+            <div class="profile-item">
+                <span>👤</span>
+                <div>
+                    <small>Last Name</small>
+                    <p>{{ request.user.last_name }}</p>
+                </div>
+            </div>
+
+            <div class="profile-item">
+                <span>📧</span>
+                <div>
+                    <small>Email</small>
+                    <p>{{ request.user.email }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="{% url 'update_profile' %}" class="update-btn">
+            ✨ Update Profile
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

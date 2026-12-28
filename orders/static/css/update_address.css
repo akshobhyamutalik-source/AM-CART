@@ -1,0 +1,112 @@
+/* =========================================
+   AM CART — LUXURY UPDATE ADDRESS
+========================================= */
+
+.update-address-page {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 46px 20px;
+}
+
+.update-address-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 38px 34px;
+    background: rgba(16, 22, 38, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.update-address-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: rgba(236, 72, 153, 0.16);
+    color: #f472b6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.update-address-card h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.update-subtitle {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.update-address-form p {
+    margin: 0 0 15px;
+}
+
+.update-address-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.update-address-form input[type="text"],
+.update-address-form input[type="number"],
+.update-address-form textarea,
+.update-address-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(9, 13, 24, 0.9);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.update-address-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.update-address-form input:focus,
+.update-address-form textarea:focus {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+}
+
+.update-address-form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #ec4899;
+    vertical-align: middle;
+}
+
+.update-address-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(139, 92, 246, 0.35);
+}
+
+.update-address-btn:hover {
+    transform: translateY(-2px);
+}

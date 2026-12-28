@@ -1,0 +1,197 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/order_history.css' %}?v=5">
+
+<div class="orders-container">
+    <div class="orders-header">
+        <div class="header-text">
+            <span class="eyebrow">AM CART • ORDER ARCHIVE</span>
+            <h1>My Order <span>History</span></h1>
+            <p>Track deliveries, payment status, and everything you've ordered</p>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-pill">
+                <span>Total Orders</span>
+                <strong>{{ orders|length }}</strong>
+            </div>
+            <div class="stat-pill">
+                <span>Total Spent</span>
+                <strong>₹{{ total_spent|floatformat:2 }}</strong>
+            </div>
+            <div class="order-icon">📦</div>
+        </div>
+    </div>
+
+    {% if orders %}
+    <div class="orders-toolbar">
+        <div class="filter-pills" role="tablist" aria-label="Filter orders by status">
+            <button type="button" class="filter-pill active" data-status="all">All</button>
+            <button type="button" class="filter-pill" data-status="pending">Pending</button>
+            <button type="button" class="filter-pill" data-status="confirmed">Confirmed</button>
+            <button type="button" class="filter-pill" data-status="shipped">Shipped</button>
+            <button type="button" class="filter-pill" data-status="delivered">Delivered</button>
+            <button type="button" class="filter-pill" data-status="cancelled">Cancelled</button>
+        </div>
+
+        <div class="order-search-wrap">
+            <input
+                type="search"
+                id="orderSearchInput"
+                class="order-search"
+                placeholder="Search by Order #ID, product, or city..."
+            >
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="orders-list" id="ordersList">
+        {% for i in orders %}
+        <article
+            class="order-card"
+            data-status="{{ i.status|lower }}"
+            data-search="#{{ i.id }} {{ i.status }} {{ i.address.fullname|default:'' }} {{ i.address.city|default:'' }} {% for item in i.items.all %}{{ item.product.pname }} {% endfor %}"
+        >
+            <div class="card-header">
+                <div>
+                    <span class="small-label">ORDER REFERENCE</span>
+                    <h2>Order #{{ i.id }}</h2>
+                </div>
+
+                <div class="badges-group">
+                    {% if i.payment_order and i.payment_order.status == 'PAID' %}
+                        <span class="payment-badge paid">💳 Paid Online</span>
+                    {% else %}
+                        <span class="payment-badge cod">💵 Cash on Delivery</span>
+                    {% endif %}
+                    <span class="status-badge status-{{ i.status|lower }}">● {{ i.status }}</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="info-item">
+                    <span>Placed On</span>
+                    <strong>{{ i.created|date:"d M Y, h:i A" }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Total Amount</span>
+                    <strong class="price">₹{{ i.total_amount }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Items</span>
+                    <strong>{{ i.items.count }} product{{ i.items.count|pluralize }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Deliver To</span>
+                    <strong>
+                        {% if i.address %}
+                            {{ i.address.fullname }} • {{ i.address.city }}, {{ i.address.state }} ({{ i.address.pincode }})
+                        {% else %}
+                            Address unavailable
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            {% if i.items.all %}
+            <div class="items-preview">
+                <div class="items-preview-grid">
+                    {% for item in i.items.all %}
+                    <div class="preview-chip">
+                        <img src="{{ item.product.pimage.url }}" alt="{{ item.product.pname }}">
+                        <div>
+                            <p class="chip-title">{{ item.product.pname }}</p>
+                            <small>Qty {{ item.quantity }} × ₹{{ item.price }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="card-bottom">
+                <span class="order-meta">
+                    {% if i.payment_order and i.payment_order.razorpay_payment_id %}
+                        Payment ID: {{ i.payment_order.razorpay_payment_id }}
+                    {% else %}
+                        Order ID #{{ i.id }}
+                    {% endif %}
+                </span>
+
+                <div class="card-actions">
+                    <a href="{% url 'order_detail' i.id %}" class="detail-btn">
+                        View Order Details →
+                    </a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-orders">
+            <div class="empty-emoji">🛍️</div>
+            <h2>No Orders Yet</h2>
+            <p>You haven't placed any orders yet. Explore our latest products and start shopping!</p>
+            <a href="{% url 'home' %}" class="shop-now-btn">Explore Products →</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="empty-orders hidden" id="noMatchingOrders">
+        <div class="empty-emoji">🔍</div>
+        <h2>No Matching Orders</h2>
+        <p>Try clearing your search or switching to another status filter.</p>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const pills = document.querySelectorAll('.filter-pill');
+        const searchInput = document.getElementById('orderSearchInput');
+        const cards = document.querySelectorAll('#ordersList .order-card');
+        const noMatchBox = document.getElementById('noMatchingOrders');
+        if (!cards.length) return;
+
+        let activeStatus = 'all';
+
+        function applyFilters() {
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+                const status = card.dataset.status || '';
+                const haystack = (card.dataset.search || '').toLowerCase();
+                const matchesStatus = activeStatus === 'all' || status === activeStatus;
+                const matchesSearch = !query || haystack.includes(query);
+
+                if (matchesStatus && matchesSearch) {
+                    card.style.display = '';
+                    visibleCount += 1;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (noMatchBox) {
+                noMatchBox.classList.toggle('hidden', visibleCount > 0);
+            }
+        }
+
+        pills.forEach(function (pill) {
+            pill.addEventListener('click', function () {
+                pills.forEach(function (p) { p.classList.remove('active'); });
+                pill.classList.add('active');
+                activeStatus = pill.dataset.status;
+                applyFilters();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+        }
+    })();
+</script>
+{% endblock %}

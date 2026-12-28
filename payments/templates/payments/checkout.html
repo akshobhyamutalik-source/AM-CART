@@ -1,0 +1,86 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/payments.css' %}?v=5">
+
+<div class="payment-page">
+    <div class="payment-card">
+        <div class="payment-badge-icon">💳</div>
+        <span class="payment-eyebrow">RAZORPAY SECURE CHECKOUT</span>
+        <h2>AM Cart Payment</h2>
+        <p class="payment-subtitle">Order Ref: {{ order.razorpay_order_id }}</p>
+
+        <div class="amount-highlight">
+            <span>Payable Amount</span>
+            <strong>₹{{ order.amount_rupees|floatformat:2 }}</strong>
+        </div>
+
+        {% if order.address %}
+        <div class="payment-address-box">
+            📍 Delivering to <strong>{{ order.address.fullname }}</strong>, {{ order.address.city }}, {{ order.address.state }} - {{ order.address.pincode }}
+        </div>
+        {% endif %}
+
+        <button id="pay-button" class="pay-now-btn">
+            Pay ₹{{ order.amount_rupees|floatformat:2 }} Now →
+        </button>
+
+        <a href="{% url 'check_out' %}" class="back-link">← Back to Checkout</a>
+
+        <form id="verify-form"
+              method="POST"
+              action="{% url 'payments:verify_payment' order.id %}">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="razorpay_payment_id" id="payment_id">
+            <input type="hidden" name="razorpay_order_id" id="order_id">
+            <input type="hidden" name="razorpay_signature" id="signature">
+            <input type="hidden" name="error_description" id="error_description">
+        </form>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "{{ razorpay_key|escapejs }}",
+        "amount": "{{ order.amount_paise }}",
+        "currency": "INR",
+        "name": "AM Cart",
+        "description": "Order Payment",
+        "order_id": "{{ order.razorpay_order_id|escapejs }}",
+        "prefill": {
+            "name": "{{ request.user.get_full_name|default:request.user.username|escapejs }}",
+            "email": "{{ request.user.email|escapejs }}"
+        },
+        "handler": function (response) {
+            document.getElementById("payment_id").value = response.razorpay_payment_id;
+            document.getElementById("order_id").value = response.razorpay_order_id;
+            document.getElementById("signature").value = response.razorpay_signature;
+            document.getElementById("verify-form").submit();
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+    };
+
+    var rzp = new Razorpay(options);
+
+    rzp.on('payment.failed', function (response) {
+        document.getElementById("payment_id").value =
+            (response.error && response.error.metadata && response.error.metadata.payment_id) || "";
+        document.getElementById("order_id").value =
+            (response.error && response.error.metadata && response.error.metadata.order_id) || "{{ order.razorpay_order_id|escapejs }}";
+        document.getElementById("error_description").value =
+            (response.error && response.error.description) || "Payment failed.";
+        document.getElementById("verify-form").submit();
+    });
+
+    document.getElementById("pay-button").onclick = function (e) {
+        e.preventDefault();
+        rzp.open();
+    };
+</script>
+{% endblock %}

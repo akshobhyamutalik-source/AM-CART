@@ -1,0 +1,116 @@
+/* =========================================
+   AM CART — LUXURY UPDATE PROFILE
+========================================= */
+
+.update-profile-page {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.update-profile-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 34px;
+    background: rgba(16, 22, 38, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55), 0 0 40px rgba(139, 92, 246, 0.12);
+}
+
+.update-profile-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.35);
+}
+
+.update-profile-card h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.update-profile-subtitle {
+    margin: 0 0 26px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.update-profile-form .input-group {
+    margin-bottom: 18px;
+}
+
+.update-profile-form label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.update-profile-form input {
+    width: 100%;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(9, 13, 24, 0.9);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.update-profile-form input:focus {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+}
+
+.update-profile-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(139, 92, 246, 0.35);
+}
+
+.update-profile-btn:hover {
+    transform: translateY(-2px);
+}
+
+.profile-back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-back-link:hover {
+    color: #ffffff;
+}
+
+.update-profile-message {
+    margin-bottom: 18px;
+}

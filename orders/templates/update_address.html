@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+
+<link rel="stylesheet" href="{% static 'css/update_address.css' %}?v=5">
+
+<div class="update-address-page">
+
+    <div class="update-address-card">
+
+        <div class="update-address-icon">
+            ✏️
+        </div>
+
+        <h1>Update Address</h1>
+
+        <p class="update-subtitle">
+            Update your delivery information
+        </p>
+
+        <form action="" method="POST" class="update-address-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="update-address-btn">
+                ✨ Update Address
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=5">
+
+<div class="shop-container">
+    {% if messages %}
+        <div class="messages-stack">
+            {% for i in messages %}
+                <div class="message">{{ i }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="store-hero">
+        <div class="hero-copy">
+            <span class="hero-tag">AM CART STOREFRONT</span>
+            <h1>Curated Products, Delivered Fast.</h1>
+            <p>Shop electronics, fashion, lifestyle, and daily essentials with transparent pricing and instant Razorpay checkout.</p>
+        </div>
+        <div class="hero-highlights">
+            <div class="highlight-item">
+                <strong>Free Shipping</strong>
+                <span>On every order</span>
+            </div>
+            <div class="highlight-item">
+                <strong>Secure Pay</strong>
+                <span>Razorpay &amp; COD</span>
+            </div>
+            <div class="highlight-item">
+                <strong>Quality Checked</strong>
+                <span>Trusted catalog</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <form action="" class="category-form">
+        <a href="{% url 'home' %}" class="cat-reset-pill {% if not request.GET.cat %}active-cat{% endif %}">All Products</a>
+        {% for i in category %}
+            <input type="submit" name="cat" value="{{ i }}" class="{% if request.GET.cat == i %}active-cat{% endif %}">
+        {% endfor %}
+    </form>
+
+    <!-- Products -->
+    <div class="product-grid">
+        {% for i in all_product %}
+        <article class="product-card">
+            <a href="{% url 'view_product' i.id %}" class="image-box">
+                <img src="{{ i.pimage.url }}" alt="{{ i.pname }}">
+                <span class="cat-badge">{{ i.category.cname }}</span>
+            </a>
+
+            <div class="product-info">
+                <h2>
+                    <a href="{% url 'view_product' i.id %}">{{ i.pname }}</a>
+                </h2>
+
+                <p class="description">{{ i.pdesc }}</p>
+
+                <div class="price-row">
+                    <h3 class="price">₹{{ i.price }}</h3>
+                    {% if i.is_available and i.stock > 0 %}
+                        <span class="stock-tag in">In Stock</span>
+                    {% else %}
+                        <span class="stock-tag out">Out of Stock</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-buttons">
+                    <a href="{% url 'add_to_cart' i.id %}" class="cart-btn">Add to Cart</a>
+                    <a href="{% url 'view_product' i.id %}" class="view-btn">Details</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

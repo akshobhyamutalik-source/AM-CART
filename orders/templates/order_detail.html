@@ -1,0 +1,155 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+
+<link rel="stylesheet" href="{% static 'css/order_detail.css' %}?v=5">
+
+<div class="order-detail-page">
+
+    <div class="order-detail-header">
+        <span>AM CART</span>
+        <h1>📦 Order Details</h1>
+        <p>Track and review your order information</p>
+    </div>
+
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-card">
+
+        <div class="order-card-title">
+            <div class="order-icon">📦</div>
+
+            <div>
+                <h2>Order #{{ order.id }}</h2>
+                <p>Your order information</p>
+            </div>
+        </div>
+
+
+        <div class="order-info-grid">
+
+            <div class="order-info-box">
+                <span>Order ID</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div class="order-info-box">
+                <span>Total Amount</span>
+                <strong class="amount">
+                    ₹{{ order.total_amount }}
+                </strong>
+            </div>
+
+            <div class="order-info-box">
+                <span>Status</span>
+                <strong class="status">
+                    ● {{ order.status }}
+                </strong>
+            </div>
+
+            <div class="order-info-box">
+                <span>Order Date</span>
+                <strong>{{ order.created }}</strong>
+            </div>
+
+        </div>
+
+
+        <!-- ORDER ITEMS -->
+        <div class="items-section">
+
+            <div class="section-heading">
+                <div class="small-icon">🛍️</div>
+
+                <div>
+                    <h2>Ordered Products</h2>
+                    <p>Items included in this order</p>
+                </div>
+            </div>
+
+
+            <div class="items-list">
+
+                {% for i in items %}
+
+                <div class="order-item">
+
+                    <div class="item-image">
+
+                        <img
+                            src="{{ i.product.pimage.url }}"
+                            alt="{{ i.product.pname }}"
+                        >
+
+                    </div>
+
+
+                    <div class="item-details">
+
+                        <h3>{{ i.product.pname }}</h3>
+
+                        <p>
+                            ₹{{ i.product.price }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="item-price">
+
+                        <span>Price</span>
+
+                        <strong>
+                            ₹{{ i.product.price }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="empty-items">
+                    🛍️
+                    <h3>No Items Found</h3>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL -->
+        <div class="order-total">
+
+            <span>Total Amount</span>
+
+            <strong>
+                ₹{{ order.total_amount }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="order-actions">
+
+        <a href="{% url 'order_histroy' %}" class="history-btn">
+            📋 My Orders
+        </a>
+
+        <a href="{% url 'home' %}" class="shop-btn">
+            🛍️ Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}  

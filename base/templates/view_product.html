@@ -1,0 +1,97 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/view_product.css' %}?v=5">
+
+<div class="product-page">
+    {% if messages %}
+        {% for i in messages %}
+            <div class="product-message">{{ i }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="breadcrumb">
+        <a href="{% url 'home' %}">Shop</a>
+        <span>/</span>
+        <span>{{ product_data.category.cname }}</span>
+        <span>/</span>
+        <strong>{{ product_data.pname }}</strong>
+    </div>
+
+    <!-- MAIN PRODUCT -->
+    <div class="product-details">
+        <div class="product-image-box">
+            <img src="{{ product_data.pimage.url }}" alt="{{ product_data.pname }}">
+        </div>
+
+        <div class="product-info">
+            <span class="product-label">AM CART OFFICIAL • {{ product_data.category.cname|upper }}</span>
+
+            <h1>{{ product_data.pname }}</h1>
+
+            <div class="product-price-row">
+                <div class="product-price">₹{{ product_data.price }}</div>
+                {% if product_data.is_available and product_data.stock > 0 %}
+                    <span class="availability available">● In Stock ({{ product_data.stock }} left)</span>
+                {% else %}
+                    <span class="availability unavailable">● Out of Stock</span>
+                {% endif %}
+            </div>
+
+            <p class="product-description">{{ product_data.pdesc }}</p>
+
+            <div class="trust-grid">
+                <div class="trust-box">
+                    <strong>Free Delivery</strong>
+                    <span>Standard shipping included</span>
+                </div>
+                <div class="trust-box">
+                    <strong>Secure Checkout</strong>
+                    <span>Razorpay &amp; Cash on Delivery</span>
+                </div>
+            </div>
+
+            {% if product_data.is_available and product_data.stock > 0 %}
+                <a href="{% url 'add_to_cart' product_data.id %}" class="add-cart">
+                    🛒 Add to Cart
+                </a>
+            {% else %}
+                <button class="add-cart disabled" disabled>
+                    Currently Out of Stock
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <section class="related-section">
+        <div class="section-heading">
+            <span>YOU MIGHT ALSO LIKE</span>
+            <h2>Related Products</h2>
+        </div>
+
+        <div class="related-grid">
+            {% for i in related_prod %}
+            <div class="related-card">
+                <a href="{% url 'view_product' i.id %}" class="related-image">
+                    <img src="{{ i.pimage.url }}" alt="{{ i.pname }}">
+                </a>
+
+                <div class="related-info">
+                    <h3>{{ i.pname }}</h3>
+                    <div class="related-price">₹{{ i.price }}</div>
+
+                    <div class="related-actions">
+                        <a href="{% url 'add_to_cart' i.id %}" class="small-cart">Add to Cart</a>
+                        <a href="{% url 'view_product' i.id %}" class="view-btn">View</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+                <p class="no-products">No related products available.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

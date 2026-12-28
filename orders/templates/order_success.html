@@ -1,0 +1,118 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+
+<link rel="stylesheet" href="{% static 'css/order_success.css' %}?v=5">
+
+<div class="success-page">
+
+    <div class="success-card">
+
+        <!-- SUCCESS ICON -->
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <div class="success-badge">
+            ORDER CONFIRMED
+        </div>
+
+        <h1>Order Successful! 🎉</h1>
+
+        <p class="success-message">
+            Thank you for shopping with AM Cart.
+            Your order has been placed successfully.
+        </p>
+
+
+        <!-- ORDER INFORMATION -->
+        <div class="order-info">
+
+            <div class="info-box">
+                <span>Order ID</span>
+                <strong>#{{ order_product.id }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Total Amount</span>
+                <strong>₹{{ order_product.total_amount }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Status</span>
+                <strong class="status">
+                    {{ order_product.status }}
+                </strong>
+            </div>
+
+            <div class="info-box">
+                <span>Order Date</span>
+                <strong>{{ order_product.created }}</strong>
+            </div>
+
+        </div>
+
+
+        <!-- ADDRESS -->
+        <div class="address-section">
+
+            <div class="section-heading">
+                <div class="section-icon">📍</div>
+
+                <div>
+                    <h2>Delivery Address</h2>
+                    <p>Your order will be delivered here</p>
+                </div>
+            </div>
+
+            <div class="address-box">
+
+                <h3>{{ order_product.address.fullname }}</h3>
+
+                <p>📱 {{ order_product.address.mobile }}</p>
+
+                <p>🏠 {{ order_product.address.address_line }}</p>
+
+                <p>
+                    🌆 {{ order_product.address.city }},
+                    {{ order_product.address.state }}
+                </p>
+
+                <p>📮 {{ order_product.address.pincode }}</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+        <div class="success-actions">
+
+            <a href="{% url 'order_detail' order_product.id %}"
+               class="primary-btn">
+                📦 View Order
+            </a>
+
+            <a href="{% url 'home' %}"
+               class="secondary-btn">
+                🛍️ Continue Shopping
+            </a>
+
+            <a href="{% url 'order_histroy' %}"
+               class="history-btn">
+                📋 My Orders
+            </a>
+
+        </div>
+
+
+        <div class="secure-note">
+            🔒 Your order information is safe and secure
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

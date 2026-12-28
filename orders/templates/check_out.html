@@ -1,0 +1,200 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+
+<link rel="stylesheet" href="{% static 'css/check_out.css' %}?v=5">
+
+<div class="checkout-page">
+
+    <div class="checkout-header">
+        <span>AM CART</span>
+        <h1>Checkout</h1>
+        <p>Review your order and select your delivery address</p>
+    </div>
+
+    {% if messages %}
+        <div class="checkout-alerts">
+            {% for msg in messages %}
+                <div class="checkout-alert">{{ msg }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form action="{% url 'place_order' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="checkout-container">
+
+            <!-- ADDRESS SECTION -->
+            <div class="checkout-section">
+
+                <div class="section-title">
+                    <div class="section-icon">📍</div>
+                    <div>
+                        <h2>Delivery Address</h2>
+                        <p>Choose where you want your order delivered</p>
+                    </div>
+                </div>
+
+                <div class="address-grid">
+
+                    {% for i in address %}
+
+                    <label class="address-card">
+
+                        <input
+                            type="radio"
+                            name="address"
+                            value="{{ i.id }}"
+                            {% if i.is_default %}checked{% endif %}
+                            required
+                        >
+
+                        <div class="radio-design"></div>
+
+                        <div class="address-card-content">
+
+                            <div class="address-top">
+                                <h3>{{ i.fullname }}</h3>
+
+                                {% if i.is_default %}
+                                    <span class="default-badge">✓ DEFAULT</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="address-details">
+
+                                <p>
+                                    <span>📱</span>
+                                    {{ i.mobile }}
+                                </p>
+
+                                <p>
+                                    <span>🏠</span>
+                                    {{ i.address_line }}
+                                </p>
+
+                                <p>
+                                    <span>🌆</span>
+                                    {{ i.city }}, {{ i.state }}
+                                </p>
+
+                                <p>
+                                    <span>📮</span>
+                                    {{ i.pincode }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                    {% empty %}
+
+                    <div class="empty-address">
+                        <div class="empty-icon">📭</div>
+                        <h3>No Address Found</h3>
+                        <p>Please add a delivery address before placing your order.</p>
+
+                        <a href="{% url 'add_address' %}">
+                            + Add Address
+                        </a>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+            <div class="checkout-section order-section">
+
+                <div class="section-title">
+                    <div class="section-icon">🛒</div>
+
+                    <div>
+                        <h2>Order Summary</h2>
+                        <p>Review the items in your cart</p>
+                    </div>
+                </div>
+
+                <div class="cart-items">
+
+                    {% for i in cart_item %}
+
+                    <div class="checkout-product">
+
+                        <div class="product-image">
+                            <img
+                                src="{{ i.product.pimage.url }}"
+                                alt="{{ i.product.pname }}"
+                            >
+                        </div>
+
+                        <div class="checkout-product-info">
+
+                            <h3>{{ i.product.pname }}</h3>
+
+                            <p class="unit-price">
+                                ₹{{ i.product.price }} × {{ i.quantity }}
+                            </p>
+
+                        </div>
+
+                        <div class="item-total">
+                            ₹{{ i.total_price }}
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- TOTAL -->
+                <div class="total-box">
+
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <strong>₹{{ grand_total }}</strong>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Delivery</span>
+                        <strong class="free">FREE</strong>
+                    </div>
+
+                    <div class="total-divider"></div>
+
+                    <div class="grand-total">
+                        <span>Grand Total</span>
+                        <strong>₹{{ grand_total }}</strong>
+                    </div>
+
+                </div>
+
+                <button type="submit" formaction="{% url 'payments:create_payment' %}" class="place-order-btn">
+                    Pay ₹{{ grand_total }} Online (Razorpay)
+                </button>
+
+                <button type="submit" class="place-order-btn cod-btn">
+                    Place Order (Cash on Delivery)
+                </button>
+
+                <div class="secure-checkout">
+                    🔒 Secure Checkout &nbsp; • &nbsp; 🛡️ Safe & Secure
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

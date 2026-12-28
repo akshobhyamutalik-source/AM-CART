@@ -1,0 +1,89 @@
+
+{% extends 'main.html' %}
+{% load static %}
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}?v=5">
+<div class="register-page">
+
+    {% if messages %}
+        {% for i in messages %}
+            <div class="register-message">
+                {{ i }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="register-card">
+
+        <div class="register-icon">
+            AM
+        </div>
+
+        <h1>Create Account</h1>
+        <p class="register-subtitle">
+            Join AM Cart for fast checkout &amp; order tracking
+        </p>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>First Name</label>
+                <input type="text"
+                       name="fname"
+                       placeholder="Enter your first name..."
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Last Name</label>
+                <input type="text"
+                       name="lname"
+                       placeholder="Enter your last name..."
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Email ID</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email..."
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text"
+                       name="uname"
+                       placeholder="Choose a username..."
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Create a password..."
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password"
+                       name="cpassword"
+                       placeholder="Confirm your password..."
+                       required>
+            </div>
+            <a href="{% url 'login_' %}">Login</a>
+            <button type="submit" class="register-btn">
+                🚀 Create Account
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

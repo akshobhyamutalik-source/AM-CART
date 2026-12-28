@@ -1,0 +1,53 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/payments.css' %}?v=5">
+
+<div class="payment-page">
+    <div class="payment-card">
+        {% if success %}
+            <div class="payment-badge-icon success">✓</div>
+            <span class="payment-eyebrow">PAYMENT CONFIRMED</span>
+            <h2 style="color: #4ade80;">Payment Successful!</h2>
+            <p class="payment-subtitle">Your payment has been completed and your order is confirmed.</p>
+        {% else %}
+            <div class="payment-badge-icon failed">✕</div>
+            <span class="payment-eyebrow">PAYMENT FAILED</span>
+            <h2 style="color: #f87171;">Payment Verification Failed!</h2>
+            <p class="payment-subtitle">{{ error_message|default:"Please try again." }}</p>
+        {% endif %}
+
+        <div class="result-details">
+            <div class="result-row">
+                <span>Razorpay Order ID</span>
+                <strong>{{ order.razorpay_order_id }}</strong>
+            </div>
+            {% if order.razorpay_payment_id %}
+            <div class="result-row">
+                <span>Payment ID</span>
+                <strong>{{ order.razorpay_payment_id }}</strong>
+            </div>
+            {% endif %}
+            <div class="result-row">
+                <span>Amount</span>
+                <strong>₹{{ order.amount_rupees|floatformat:2 }}</strong>
+            </div>
+            <div class="result-row">
+                <span>Payment Status</span>
+                <strong>{{ order.status }}</strong>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            {% if shop_order %}
+                <a href="{% url 'order_detail' shop_order.id %}" class="result-btn primary">View Order #{{ shop_order.id }}</a>
+                <a href="{% url 'order_histroy' %}" class="result-btn secondary">My Orders</a>
+            {% else %}
+                <a href="{% url 'check_out' %}" class="result-btn primary">Try Again</a>
+            {% endif %}
+            <a href="{% url 'home' %}" class="result-btn secondary">Go to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

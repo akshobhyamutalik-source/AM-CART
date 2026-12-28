@@ -1,0 +1,97 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+
+<link rel="stylesheet" href="{% static 'css/address.css' %}?v=5">
+
+<div class="address-list-page">
+
+    <div class="address-header">
+        <span>AM CART</span>
+        <h1>📍 My Addresses</h1>
+        <p>Manage your delivery addresses</p>
+
+        <a href="{% url 'add_address' %}" class="add-address-btn">
+            + Add New Address
+        </a>
+    </div>
+
+
+    <div class="address-grid">
+
+        {% for i in address_data %}
+
+        <div class="address-card">
+
+            <div class="card-top">
+                <div class="location-icon">📍</div>
+
+                <span class="address-badge">
+                    DELIVERY ADDRESS
+                </span>
+            </div>
+
+
+            <div class="address-content">
+
+                <h2>{{ i.fullname }}</h2>
+
+                <div class="address-item">
+                    <span>📱</span>
+                    <p>{{ i.mobile }}</p>
+                </div>
+
+                <div class="address-item">
+                    <span>🏠</span>
+                    <p>{{ i.address_line }}</p>
+                </div>
+
+                <div class="address-item">
+                    <span>🌆</span>
+                    <p>{{ i.city }}</p>
+                </div>
+
+                <div class="address-item">
+                    <span>🗺️</span>
+                    <p>{{ i.state }}</p>
+                </div>
+
+                <div class="address-item">
+                    <span>📮</span>
+                    <p>{{ i.pincode }}</p>
+                </div>
+
+            </div>
+
+
+            <div class="address-actions">
+
+                <a href="{% url 'update_address' i.id %}"
+                   class="update-btn">
+                    ✏️ Update Address
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-address">
+            <div>📭</div>
+            <h2>No Address Found</h2>
+            <p>Add an address to make your shopping experience easier.</p>
+
+            <a href="{% url 'add_address' %}">
+                Add Your First Address
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

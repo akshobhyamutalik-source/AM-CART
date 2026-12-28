@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+
+<link rel="stylesheet" href="{% static 'css/add_address.css' %}?v=5">
+
+<div class="address-page">
+
+    <div class="address-card">
+
+        <div class="address-icon">
+            📍
+        </div>
+
+        <h1>Add Address</h1>
+
+        <p class="address-subtitle">
+            Enter your delivery details
+        </p>
+
+        <form action="" method="POST" class="address-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="address-btn">
+                🚀 Save Address
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

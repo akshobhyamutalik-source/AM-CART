@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+:root {
+    --bg-page: #06080f;
+    --bg-surface: #0d1220;
+    --bg-card: rgba(16, 22, 38, 0.92);
+    --bg-elevated: rgba(24, 32, 54, 0.95);
+    --border-color: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(168, 85, 247, 0.35);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --brand-primary: #6366f1;
+    --brand-pink: #ec4899;
+    --brand-cyan: #06b6d4;
+    --brand-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #3b82f6 100%);
+    --brand-gradient-hover: linear-gradient(135deg, #f43f5e 0%, #a855f7 52%, #2563eb 100%);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 10px 30px rgba(139, 92, 246, 0.28);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.16), transparent 34%),
+        radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.12), transparent 38%),
+        var(--bg-page);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+main.page-main {
+    flex: 1;
+}
+
+a, button, input, select, textarea {
+    font-family: inherit;
+}
+
+.price,
+.unit-price,
+.item-total,
+.product-price,
+.related-price,
+.amount,
+.grand-total strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Top announcement strip */
+.promo-strip {
+    background: linear-gradient(90deg, #0b1020, #16102b, #0b1020);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 16px;
+    letter-spacing: 0.25px;
+}
+
+.promo-strip strong {
+    color: #f472b6;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: auto;
+    background: rgba(8, 11, 20, 0.96);
+    color: #cbd5e1;
+    padding: 42px 24px 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-brand h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-brand p {
+    margin: 0;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #f472b6;
+}
+
+.footer-copy {
+    max-width: 1280px;
+    margin: 22px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-ready {
+    animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+button:active,
+a:active {
+    transform: scale(0.98);
+}
+
+/* Alerts & Messages */
+.message,
+.product-message,
+.register-message,
+.profile-message,
+.cart-message,
+.update-profile-message,
+.checkout-alert {
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.42);
+    color: #f3e8ff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(139, 92, 246, 0.15);
+    animation: fadeSlideUp 0.25s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #06080f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ec4899, #8b5cf6);
+    border-radius: 999px;
+}

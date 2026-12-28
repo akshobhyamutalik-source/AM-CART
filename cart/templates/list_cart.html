@@ -1,0 +1,104 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block mutalik %}
+<link rel="stylesheet" href="{% static 'css/cart_list.css' %}?v=5">
+
+<div class="cart-page">
+    {% if messages %}
+        {% for i in messages %}
+            <div class="cart-message">{{ i }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="cart-header">
+        <div>
+            <span class="cart-eyebrow">AM CART BAG</span>
+            <h1>Shopping Cart</h1>
+            <p>Review your selected items and quantities before checkout</p>
+        </div>
+        <a href="{% url 'home' %}" class="continue-link">← Continue Shopping</a>
+    </div>
+
+    <div class="cart-container">
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in show_cart %}
+                    <tr>
+                        <td class="serial">{{ forloop.counter }}</td>
+                        <td>
+                            <div class="cart-product-cell">
+                                <div class="cart-image">
+                                    <img src="{{ i.product.pimage.url }}" alt="{{ i.product.pname }}">
+                                </div>
+                                <span class="product-name">{{ i.product.pname }}</span>
+                            </div>
+                        </td>
+                        <td class="price">₹{{ i.product.price }}</td>
+                        <td>
+                            <div class="quantity">
+                                <a href="{% url 'minus' i.id %}" class="quantity-btn">−</a>
+                                <span>{{ i.quantity }}</span>
+                                <a href="{% url 'plus' i.id %}" class="quantity-btn">+</a>
+                            </div>
+                        </td>
+                        <td class="total">₹{{ i.total_price }}</td>
+                        <td>
+                            <a href="{% url 'remove' i.id %}" class="remove-btn">Remove</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-cart">
+                            <div class="empty-cart-box">
+                                <span>🛒</span>
+                                <h3>Your AM Cart is empty</h3>
+                                <p>Browse our catalog and add items to get started.</p>
+                                <a href="{% url 'home' %}" class="empty-shop-btn">Start Shopping</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SUMMARY SIDEBAR -->
+        <aside class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{ TOTAL_PRICE }}</strong>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <strong class="free-text">FREE</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total">
+                <span>Estimated Total</span>
+                <strong>₹{{ TOTAL_PRICE }}</strong>
+            </div>
+
+            {% if show_cart %}
+                <a href="{% url 'check_out' %}" class="checkout-btn">Proceed to Checkout →</a>
+            {% else %}
+                <a href="{% url 'home' %}" class="checkout-btn secondary">Browse Products</a>
+            {% endif %}
+
+            <p class="summary-note">🔒 Safe and secure payments via Razorpay</p>
+        </aside>
+    </div>
+</div>
+{% endblock %}
